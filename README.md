@@ -16,7 +16,19 @@ The core `WeatherMCPServer` class provides 6 advanced tools for comprehensive we
 
 **🚀 Dual Transport Support:**
 - **📡 stdin/stdout**: Perfect for Claude Desktop integration (recommended)
-- **🌐 HTTP**: Ideal for standalone API usage and development
+- **🌐 HTTP**: Ideal for standalone API usage and development (added via config)
+
+<!-- Note: We are currently not activating AIFS as there is no Docker support, and lack of computing resources. Cnsequently, there will be no ensemble model prediction either. (Can be changed in configuration settings (yaml)) -->
+
+> **💡 Note:**  
+> AIFS support is currently **disabled** since Docker-based GPU resources are unavailable in this 
+> setup.  
+> Consequently, **ensemble model predictions** are also disabled.  
+> You can change this working later in the configuration file (`config/weather_config.yaml`) by setting:
+> ```yaml
+> AIFS_ENABLED: true
+> ENSEMBLE_ENABLED: true
+> ```
 
 ### Key Concepts
 
@@ -237,11 +249,24 @@ make clean-all  # Deep clean including virtual environment
 **💡 Tip:** Run `make help` anytime to see all available commands with descriptions!
 
 
-## 🖥️ Claude Desktop Integration
+## 🖥️ Claude Desktop/CLI Integration
 
 ### Step 1: Install Claude Desktop
 
 First, download and install Claude Desktop from the [official Claude Desktop documentation](https://claude.ai/download).
+
+### Step 1A: Install Claude CLI
+
+Alternatively, if you prefer to use the **Claude CLI** instead of the Desktop app, you can install it via **npm** or **Homebrew**.
+
+##### 🧰 Option 1 – Install via npm (Recommended)
+```bash
+npm install -g @anthropic-ai/claude-cli
+```
+##### 🍺 Option 2 – Install via Homebrew 
+```bash
+brew install anthropic-ai/cli/claude
+```
 
 ### Step 2: Configure Claude Desktop
 
@@ -252,9 +277,14 @@ Create or edit the MCP configuration file:
 ~/.config/Claude/claude_desktop_config.json
 ```
 
-**macOS:**
+**macOS: In case of Claude desktop**
 ```bash
 ~/Library/Application Support/Claude/claude_desktop_config.json
+```
+
+**macOS: In case of Claude CLI**
+```bash
+~/Users/<USERNAME>/.claude.json
 ```
 
 **Windows:**

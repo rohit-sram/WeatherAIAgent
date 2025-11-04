@@ -16,14 +16,16 @@ data_sources:
     max_forecast_days: 16
 
   eumetsat:
-    enabled: true
+    # enabled: true
+    enabled: false
     base_url: "https://api.eumetsat.int"
     timeout: 60
     retry_attempts: 3
     max_historical_days: 30
 
   aifs:
-    enabled: true
+    # enabled: true
+    enabled: false
     deployment_mode: "docker"  # options: docker, local
     docker_url: "http://localhost:8080"
     local_config_path: "/app/aifs_config.yaml"
@@ -32,7 +34,8 @@ data_sources:
 
 # Ensemble prediction settings
 ensemble:
-  enabled: true
+  # enabled: true
+  enabled: false
   model_weights:
     aifs: 0.4
     graphcast: 0.35
@@ -57,15 +60,15 @@ mcp:
     - name: "get_graphcast_forecast"
       enabled: true
     - name: "get_historical_weather"
-      enabled: true
+      enabled: false
     - name: "get_complete_weather_timeline"
       enabled: true
     - name: "get_aifs_forecast"
-      enabled: true
+      enabled: false
     - name: "compare_ai_models"
-      enabled: true
+      enabled: false
     - name: "get_ensemble_forecast"
-      enabled: true
+      enabled: false
 
 # Caching settings
 cache:

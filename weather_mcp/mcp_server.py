@@ -602,7 +602,8 @@ async def run_mcp_server():
     config = uvicorn.Config(
         app,
         host="127.0.0.1",
-        port=8082,
+        # port=8082,
+        port=8081,
         log_level="info"
     )
     server = uvicorn.Server(config)
